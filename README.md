@@ -6,13 +6,14 @@ Supported (anything [OpenSlide](https://openslide.org) reads): Aperio `.svs`, Ha
 
 ## Features
 
-- Deep-zoom pan/zoom (scroll, drag, double-click, `+` / `-`, `0` to fit), minimap
+- Deep-zoom pan/zoom (scroll, drag, double-click, `+` / `-`, `0` to fit)
+- Minimap: click or drag to move, double-click to fit the whole slide
 - Magnification readout and presets (1× … 40×) from the scanner's objective power
 - Scale bar in µm / mm from the slide's microns-per-pixel
 - Cursor position in level-0 pixels and µm
 - **Copy view** puts an OpenSlide `read_region(...)` call for the visible area on the clipboard
-- **Info** (`i`): vendor, size, pyramid levels, label / macro / thumbnail images, searchable property list
-- Rotate by 90°
+- **Info** (`i`): vendor, pixel size, file size in GB, pyramid levels, label / macro / thumbnail images, searchable property list.
+  Drag its left edge to resize (double-click resets); the width is remembered.
 
 ## Requirements
 

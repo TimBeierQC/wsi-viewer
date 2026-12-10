@@ -11,6 +11,7 @@ const os = require('os');
 
 const VIEW_TYPES = ['wsiViewer.slide', 'wsiViewer.tiff'];
 const START_TIMEOUT_MS = 120000;
+const SIDEBAR_WIDTH_KEY = 'wsiViewer.sidebarWidth';
 
 function activate(context) {
   const provider = new SlideEditorProvider(context);
@@ -173,6 +174,9 @@ class SlideSession {
         return;
       case 'openSettings':
         return vscode.commands.executeCommand('workbench.action.openSettings', 'wsiViewer.pythonPath');
+      case 'sidebarWidth':
+        if (Number.isFinite(msg.width)) await this.context.globalState.update(SIDEBAR_WIDTH_KEY, Math.round(msg.width));
+        return;
       case 'copy':
         await vscode.env.clipboard.writeText(String(msg.text || ''));
         vscode.window.setStatusBarMessage('Copied to clipboard', 2000);
@@ -217,6 +221,7 @@ ${tags}
     const config = {
       base: `http://127.0.0.1:${port}/${token}`,
       fileName: path.basename(this.uri.fsPath),
+      sidebarWidth: this.context.globalState.get(SIDEBAR_WIDTH_KEY),
     };
     const body = `<div id="app" data-config="${escapeHtml(JSON.stringify(config))}"></div>`;
     return this.page(body, { scripts: ['openseadragon/openseadragon.min.js', 'viewer.js'], port });

@@ -9,6 +9,8 @@ the editor that started it goes away.
 import argparse
 import io
 import json
+import math
+import os
 import re
 import sys
 import threading
@@ -58,12 +60,28 @@ def to_jpeg(image, quality):
     return buf.getvalue()
 
 
+def slide_file_bytes(path):
+    """Size on disk. MIRAX (.mrxs) keeps its data in a folder next to the index file."""
+    total = os.path.getsize(path)
+    stem, ext = os.path.splitext(path)
+    if ext.lower() == ".mrxs" and os.path.isdir(stem):
+        for root, _dirs, files in os.walk(stem):
+            for name in files:
+                try:
+                    total += os.path.getsize(os.path.join(root, name))
+                except OSError:
+                    pass
+    return total
+
+
 class Slide:
     def __init__(self, path, quality):
         self.slide = openslide.open_slide(path)
         self.dz = DeepZoomGenerator(self.slide, tile_size=TILE_SIZE,
                                     overlap=OVERLAP, limit_bounds=True)
         self.quality = quality
+        self.lock = threading.Lock()
+        self.thumb = None
         props = self.slide.properties
         width, height = self.dz.level_dimensions[-1]
         self.info = {
@@ -85,10 +103,22 @@ class Slide:
             "associated": sorted(self.slide.associated_images.keys()),
             "properties": dict(props),
             "openslideVersion": openslide.__library_version__,
+            "fileBytes": slide_file_bytes(path),
         }
 
     def tile(self, level, col, row):
         return to_jpeg(self.dz.get_tile(level, (col, row)), self.quality)
+
+    def thumbnail(self, max_size=512):
+        """Overview of exactly the region the viewer shows (respects slide bounds)."""
+        bx, by = self.info["boundsX"], self.info["boundsY"]
+        bw, bh = self.info["width"], self.info["height"]
+        level = self.slide.get_best_level_for_downsample(max(bw, bh) / max_size)
+        ds = self.slide.level_downsamples[level]
+        size = (max(1, math.ceil(bw / ds)), max(1, math.ceil(bh / ds)))
+        image = self.slide.read_region((bx, by), level, size)
+        image.thumbnail((max_size, max_size), Image.LANCZOS)
+        return to_jpeg(image, 90)
 
     def associated(self, name):
         image = self.slide.associated_images[name]
@@ -124,6 +154,11 @@ def make_handler(slide, token):
                 if path == "/info":
                     body = json.dumps(slide.info).encode()
                     return self.send(200, body, "application/json", cache=False)
+                if path == "/thumbnail.jpeg":
+                    with slide.lock:
+                        if slide.thumb is None:
+                            slide.thumb = slide.thumbnail()
+                    return self.send(200, slide.thumb, "image/jpeg")
                 m = TILE_RE.match(path)
                 if m:
                     level, col, row = (int(g) for g in m.groups())

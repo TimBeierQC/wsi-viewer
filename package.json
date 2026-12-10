@@ -2,7 +2,7 @@
   "name": "wsi-viewer",
   "displayName": "WSI Viewer",
   "description": "Open whole-slide images (SVS, NDPI, MRXS, SCN, BIF, TIFF…) with smooth pan and zoom, using OpenSlide.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "local",
   "license": "MIT",
   "engines": {
