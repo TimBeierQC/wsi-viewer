@@ -2,16 +2,27 @@
   "name": "wsi-viewer",
   "displayName": "WSI Viewer",
   "description": "Open whole-slide images (SVS, NDPI, MRXS, SCN, BIF, TIFF…) with smooth pan and zoom, using OpenSlide.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "local",
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Visualization", "Other"],
-  "keywords": ["wsi", "svs", "openslide", "pathology", "whole slide image"],
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "wsi",
+    "svs",
+    "openslide",
+    "pathology",
+    "whole slide image"
+  ],
   "main": "./extension.js",
-  "extensionKind": ["workspace"],
+  "extensionKind": [
+    "workspace"
+  ],
   "activationEvents": [],
   "contributes": {
     "customEditors": [
@@ -19,14 +30,30 @@
         "viewType": "wsiViewer.slide",
         "displayName": "WSI Viewer",
         "selector": [
-          { "filenamePattern": "*.svs" },
-          { "filenamePattern": "*.ndpi" },
-          { "filenamePattern": "*.mrxs" },
-          { "filenamePattern": "*.scn" },
-          { "filenamePattern": "*.bif" },
-          { "filenamePattern": "*.vms" },
-          { "filenamePattern": "*.vmu" },
-          { "filenamePattern": "*.svslide" }
+          {
+            "filenamePattern": "*.svs"
+          },
+          {
+            "filenamePattern": "*.ndpi"
+          },
+          {
+            "filenamePattern": "*.mrxs"
+          },
+          {
+            "filenamePattern": "*.scn"
+          },
+          {
+            "filenamePattern": "*.bif"
+          },
+          {
+            "filenamePattern": "*.vms"
+          },
+          {
+            "filenamePattern": "*.vmu"
+          },
+          {
+            "filenamePattern": "*.svslide"
+          }
         ],
         "priority": "default"
       },
@@ -34,8 +61,12 @@
         "viewType": "wsiViewer.tiff",
         "displayName": "WSI Viewer",
         "selector": [
-          { "filenamePattern": "*.tif" },
-          { "filenamePattern": "*.tiff" }
+          {
+            "filenamePattern": "*.tif"
+          },
+          {
+            "filenamePattern": "*.tiff"
+          }
         ],
         "priority": "option"
       }
@@ -44,6 +75,11 @@
       {
         "command": "wsiViewer.openWith",
         "title": "Open in WSI Viewer",
+        "category": "WSI Viewer"
+      },
+      {
+        "command": "wsiViewer.selectInterpreter",
+        "title": "Select Python Interpreter",
         "category": "WSI Viewer"
       }
     ],
@@ -56,7 +92,10 @@
         }
       ],
       "commandPalette": [
-        { "command": "wsiViewer.openWith", "when": "false" }
+        {
+          "command": "wsiViewer.openWith",
+          "when": "false"
+        }
       ]
     },
     "configuration": {
@@ -65,7 +104,8 @@
         "wsiViewer.pythonPath": {
           "type": "string",
           "default": "",
-          "markdownDescription": "Python interpreter that has `openslide-python` and `openslide-bin` installed. Leave empty to use the interpreter selected in the Python extension, falling back to `python3`."
+          "markdownDescription": "Python interpreter that has `openslide-python` and `openslide-bin` installed. Leave empty to use the interpreter selected in the Python extension, falling back to `python3`.",
+          "scope": "machine-overridable"
         },
         "wsiViewer.jpegQuality": {
           "type": "number",

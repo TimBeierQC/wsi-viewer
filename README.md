@@ -29,6 +29,11 @@ The extension uses, in order:
 2. the interpreter selected in the Python extension (`Python: Select Interpreter`)
 3. `python3` (`python` on Windows)
 
+If no usable Python is found, the extension offers to install the Python extension for you.
+**WSI Viewer: Select Python Interpreter** (command palette, or the button on the error page) lists
+the interpreters it finds — workspace `.venv`s, conda/mamba envs, pyenv, `PATH` — marks which ones
+have OpenSlide, and also lets you browse for or type a path. It works without the Python extension.
+The chosen path is saved per machine, so a cluster and a laptop can each keep their own.
 If OpenSlide is missing, the editor shows a button to install it into that interpreter.
 
 ## Usage
