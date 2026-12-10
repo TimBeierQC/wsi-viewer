@@ -1,0 +1,80 @@
+{
+  "name": "wsi-viewer",
+  "displayName": "WSI Viewer",
+  "description": "Open whole-slide images (SVS, NDPI, MRXS, SCN, BIF, TIFF…) with smooth pan and zoom, using OpenSlide.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Visualization", "Other"],
+  "keywords": ["wsi", "svs", "openslide", "pathology", "whole slide image"],
+  "main": "./extension.js",
+  "extensionKind": ["workspace"],
+  "activationEvents": [],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "wsiViewer.slide",
+        "displayName": "WSI Viewer",
+        "selector": [
+          { "filenamePattern": "*.svs" },
+          { "filenamePattern": "*.ndpi" },
+          { "filenamePattern": "*.mrxs" },
+          { "filenamePattern": "*.scn" },
+          { "filenamePattern": "*.bif" },
+          { "filenamePattern": "*.vms" },
+          { "filenamePattern": "*.vmu" },
+          { "filenamePattern": "*.svslide" }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "wsiViewer.tiff",
+        "displayName": "WSI Viewer",
+        "selector": [
+          { "filenamePattern": "*.tif" },
+          { "filenamePattern": "*.tiff" }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "wsiViewer.openWith",
+        "title": "Open in WSI Viewer",
+        "category": "WSI Viewer"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "wsiViewer.openWith",
+          "when": "resourceExtname =~ /^\\.(svs|ndpi|mrxs|scn|bif|vms|vmu|svslide|tif|tiff)$/i",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        { "command": "wsiViewer.openWith", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "WSI Viewer",
+      "properties": {
+        "wsiViewer.pythonPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Python interpreter that has `openslide-python` and `openslide-bin` installed. Leave empty to use the interpreter selected in the Python extension, falling back to `python3`."
+        },
+        "wsiViewer.jpegQuality": {
+          "type": "number",
+          "default": 85,
+          "minimum": 10,
+          "maximum": 100,
+          "description": "JPEG quality of the tiles sent to the viewer."
+        }
+      }
+    }
+  }
+}
